@@ -1,0 +1,17 @@
+#version 460
+#extension GL_EXT_ray_tracing : require
+
+hitAttributeEXT vec2 attribs;
+
+layout(set = 0, binding = 1, std430) buffer Results { uint data[]; } results;
+layout(location = 0) rayPayloadInEXT vec4 payload;
+
+void main() {
+	uint idx = gl_LaunchIDEXT.x;
+	// Write any-hit received hitAttributeEXT values
+	results.data[idx * 4 + 0] = floatBitsToUint(attribs.x);
+	results.data[idx * 4 + 1] = floatBitsToUint(attribs.y);
+	// Sentinel proving any-hit ran
+	payload.w = 99.0;
+	// Accept the hit (no ignoreIntersectionEXT)
+}
